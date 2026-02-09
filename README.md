@@ -29,6 +29,14 @@ Configure a `.env` file in the project root.
 | `DB_SSL_REJECT_UNAUTHORIZED` | `true` | Set to `false` only in dev if SSL certificate validation fails. |
 | `NODE_ENV` | `development` | `production` disables schema sync; use migrations for DB changes. |
 
+## Migration scripts
+
+| Script | Description |
+|--------|--------------|
+| `npm run migration:generate -- src/migrations/YourMigrationName` | Generate a new migration by diffing your entities against the current database. |
+| `npm run migration:run` | Run pending migrations (development; uses TypeScript data source). |
+| `npm run migration:revert` | Revert the last executed migration. |
+
 ## Routes
 
 Base URL: `http://localhost:3000`. Form API prefix: **`/api/v1/forms`**. All form endpoints use JSON request/response.
